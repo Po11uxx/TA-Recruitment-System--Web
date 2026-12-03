@@ -14,18 +14,13 @@
 
 > Application period management is available under **Application Periods** in the admin sidebar. See [workflow and API instructions](APPLICATION_PERIODS_zh.md).
 
-[English](README.md)
+[简体中文](README_zh.md)
 
-# TA&MO — TA Application & Management System
+# UCI BioSci — TA Application and Placement System
 
-<div align="center">
-  <a href="http://47.93.90.208:8080/tamo" target="_blank">
-    <img src="backend/src/main/webapp/static/images/image.png" alt="TA&MO Logo" width="150">
-  </a>
-  <br>
-  <strong>🌍 <a href="http://47.93.90.208:8080/tamo" target="_blank">Official Website: http://47.93.90.208:8080/tamo</a></strong>
-</div>
-<br>
+The `XinyiXu` branch contains the UCI BioSci Capstone workflow for TA applications and placements.
+
+[Release notes](docs/XinyiXu-release-report.md) · [IT email handoff](docs/offer-email-it-handoff.md)
 
 > University-oriented Teaching Assistant application and management platform built with **Java Servlet/JSP** + **Embedded Tomcat**.
 
@@ -60,9 +55,9 @@ TA&MO is a full-stack web application designed for managing the Teaching Assista
 
 | Role | Key Features |
 |------|-------------|
-| **Applicant (TA)** | Browse & apply for TA positions, track application status, manage profile & CV documents, chat system |
-| **Teacher (Professor)** | Manage TA job postings, review applications via Kanban pipeline, record approved Section assignments |
-| **Admin** | Analytics dashboard, user & module management, workload monitoring, system logs, data editor, configuration |
+| **Applicant (TA)** | Browse & apply for TA positions, track application status, manage profiles and availability, accept or decline placements |
+| **Teacher (Professor)** | Review applications for assigned courses and record decisions in Review Workspace |
+| **Admin** | View pending applications, manage courses and postings, publish TA placements, monitor workload, and import or export CSV files |
 
 ---
 
@@ -112,36 +107,23 @@ Once logged in as an Applicant (TA), you have access to a suite of tools to find
   <img src="screenshot/11_applicant_dashboard_notifications.png" alt="Dashboard Notifications" width="800">
 </details>
 
-### 3. Using the System as an Teacher
-Teachers (Professors) can manage their job postings and review candidates.
-- **Managing Postings**: Use the "TA Positions" tab to create, edit, or delete job postings for your modules.
-- **Application Pipeline**: The Kanban-style pipeline allows you to drag-and-drop applicants between stages (Review, Shortlisted, Offer, Rejected).
+### 3. Using the System as a Teacher
 
-<details>
-<summary>Click to view Teacher UI</summary>
-<br>
-
-- **Teacher Overview**
-  <img src="screenshot/13_organiser_overview.png" alt="Organiser Overview" width="800">
-- **TA Positions**
-  <img src="screenshot/14_organiser_ta_positions.png" alt="TA Positions" width="800">
-- **Application Pipeline (Kanban)**
-  <img src="screenshot/15_organiser_pipeline.png" alt="Application Pipeline" width="800">
-</details>
+Open **Review Workspace** to view applications and matching details for your assigned courses. Record an approval or rejection with its rationale.
 
 ### 4. Using the System as an Admin
-System admins maintain the platform and oversee all activities.
-- **Analytics & Workload**: Monitor platform usage on the Analytics dashboard. The AI-assisted Workload Intelligence tab helps balance TA hours across departments.
-- **Platform Management**: Use "Global Modules", "Properties", and "User Management" to configure system-wide settings, departments, terms, and roles.
-- **Data & Logs**: The "Data Editor" provides raw CRUD access to the underlying storage collections, while "System Logs" tracks every action taken on the platform for auditing.
+- **Overview** shows applications awaiting a final decision and links to each application in Review Workspace.
+- **Global Modules** assigns Teachers through a searchable picker. **Course Sections** and **TA Positions** configure and publish openings.
+- **TA Assignments** prepares and publishes placements from approved applications or direct assignments. **Workload Intel** summarizes reserved and accepted weekly hours by application period.
+- **CSV Import / Export**, **Users**, and **System Logs** support data imports, account management, and auditing.
 
 <details>
-<summary>Click to view Admin UI</summary>
+<summary>View historical Admin screenshots</summary>
 <br>
 
 - **Platform Analytics**
   <img src="screenshot/19_admin_analytics.png" alt="Admin Analytics" width="800">
-- **Workload Intelligence (AI Assisted)**
+- **Workload Intelligence**
   <img src="screenshot/20_admin_workload_intel.png" alt="Workload Intel" width="800">
 - **Global Modules**
   <img src="screenshot/21_admin_global_modules.png" alt="Global Modules" width="800">
@@ -206,14 +188,13 @@ Before setting up the project, ensure you have the following installed on your s
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Elrond-JJ/Elrond-JJ-EBU6304-TA-Recruitment-System-Group100.git
-cd Elrond-JJ-EBU6304-TA-Recruitment-System-Group100
-git checkout dev
+git clone --branch XinyiXu https://github.com/Po11uxx/TA-Recruitment-System--Web.git
+cd TA-Recruitment-System--Web
 ```
 
 ### 2. Configuration Settings
 
-The system is configured out of the box to run on your local machine, but the production version is hosted remotely. You can modify the following default behaviors if needed:
+The default configuration runs locally. You can modify the following default behaviors if needed:
 
 - **Server Port**: The embedded Tomcat server defaults to **Port 8080**. If this port is occupied, you can change it by editing `tomcat.setPort(8080);` in `backend/src/main/java/com/tamo/Main.java`.
 - **Database**: The application uses local PostgreSQL 17. Existing `backend/src/main/resources/data.json` is imported once on first startup and preserved as a backup. See [database setup and backups](DATABASE_zh.md).
@@ -341,12 +322,12 @@ After the initial import, use the demo accounts below. If an account has been ch
 
 ## API Reference
 
-The backend exposes **42 RESTful API endpoints** under the `/tamo/api/` prefix. All protected endpoints utilize HTTP Session-based authentication enforced via the `AuthFilter`.
+The backend exposes REST APIs under the `/tamo/api/` prefix. All protected endpoints utilize HTTP Session-based authentication enforced via the `AuthFilter`.
 
 - `/api/auth/*` : Registration, Login, Session validation.
 - `/api/applicant/*` : Job browsing, profile management, and application submissions.
-- `/api/organiser/*` : Job publishing, application review and approved Section assignments.
-- `/api/admin/*` : System analytics, user roles, terminology config, system logs, and workload AI assignments.
+- `/api/review/*` handles application review and decisions.
+- `/api/admin/*` handles the overview, posting management, Section assignments, and workload reporting.
 
 *For detailed request/response schemas, please see `backend/TEST_DOCUMENT.md`.*
 

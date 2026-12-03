@@ -12,16 +12,11 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# TA&MO — 助教招聘与管理系统
+# UCI BioSci — TA 申请与分配系统
 
-<div align="center">
-  <a href="http://47.93.90.208:8080/tamo" target="_blank">
-    <img src="backend/src/main/webapp/static/images/image.png" alt="TA&MO Logo" width="150">
-  </a>
-  <br>
-  <strong>🌍 <a href="http://47.93.90.208:8080/tamo" target="_blank">官方网站: http://47.93.90.208:8080/tamo</a></strong>
-</div>
-<br>
+本仓库的 `XinyiXu` 分支包含 UCI BioSci Capstone 的 TA 申请与分配流程。
+
+[发布说明](docs/XinyiXu-release-report.md) · [IT 邮件交接待办](docs/offer-email-it-handoff.md)
 
 > 基于 **Java Servlet/JSP** + **Embedded Tomcat** 构建的高校助教招聘与管理平台。
 
@@ -55,9 +50,9 @@ TA&MO 是一个专为大学设计的全栈 Web 应用程序，旨在管理助教
 
 | 角色 | 核心功能 |
 |------|-------------|
-| **申请人 (Applicant)** | 浏览与申请 TA 职位、追踪申请状态、管理个人资料与简历、在线沟通 |
-| **模块组织者 (Organiser)** | 管理 TA 职位发布、通过看板（Kanban）视图审核候选人、记录已批准的 Section 分配 |
-| **系统管理员 (Admin)** | 数据分析仪表盘、用户与模块管理、工作负载智能监控（AI 分析）、系统日志、底层数据编辑 |
+| **申请人 (Applicant)** | 浏览与申请 TA 职位、追踪申请状态、管理个人资料与可用时间、接受或拒绝分配 |
+| **教师 (Teacher)** | 在 Review Workspace 审核自己负责课程的申请并作出决定 |
+| **系统管理员 (Admin)** | 查看待审核申请、管理课程与职位、发布 TA 分配、查看工时与导入导出 CSV |
 
 ---
 
@@ -110,9 +105,8 @@ TA&MO 是一个专为大学设计的全栈 Web 应用程序，旨在管理助教
 ### 1. 克隆代码库
 
 ```bash
-git clone https://github.com/Elrond-JJ/Elrond-JJ-EBU6304-TA-Recruitment-System-Group100.git
-cd Elrond-JJ-EBU6304-TA-Recruitment-System-Group100
-git checkout dev
+git clone --branch XinyiXu https://github.com/Po11uxx/TA-Recruitment-System--Web.git
+cd TA-Recruitment-System--Web
 ```
 
 ### 2. 配置说明
@@ -244,12 +238,12 @@ TA&MO_v1.0/
 
 ## API 参考
 
-后端通过 `/tamo/api/` 前缀暴露了 **42 个 RESTful API 接口**。所有受保护的接口均通过 `AuthFilter` 强制执行基于 HTTP Session 的身份验证。
+后端通过 `/tamo/api/` 前缀暴露了 REST API。所有受保护的接口均通过 `AuthFilter` 强制执行基于 HTTP Session 的身份验证。
 
 - `/api/auth/*` : 注册、登录、会话验证。
 - `/api/applicant/*` : 浏览职位、管理个人资料、提交申请。
-- `/api/organiser/*` : 发布职位、管理看板流水线状态、记录 Section 分配。
-- `/api/admin/*` : 系统数据分析、用户角色管理、系统日志、AI 工作负载分配。
+- `/api/review/*` 提供申请审核与决定记录。
+- `/api/admin/*` 提供管理总览、职位发布、Section 分配和工时查询。
 
 *有关详细的请求/响应参数规范，请查阅 `backend/TEST_DOCUMENT.md`。*
 
